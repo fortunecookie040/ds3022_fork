@@ -46,7 +46,19 @@ def watcher():
 
 
 def main():
-    pass
+    t1 = threading.Thread(target = producer, name = "producer")
+    t2 = threading.Thread(target = watcher, name = "watcher")
+    t1.start()
+    t2.start()
+
+    time.sleep(RUN_SECONDS) # instructions to main thread instead of t1 and t2. There are 3 threads in my file, including main function
+    # they all share same state so main can also read whats in memory/what t1 and t2 can see
+    stop_event.set()
+
+    t1.join()
+    t2.join() #blocks the main threat until this one is done
+
+    print(f"[main] threat is now done. final state: {shared}")
 
 
 if __name__ == "__main__":
